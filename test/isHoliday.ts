@@ -87,3 +87,13 @@ describe('다른 시간대로 표현된 시각이 입력된 경우 KST로 변환
     }
   });
 });
+
+test('2027년 대체공휴일', () => {
+  // 설날 대체공휴일(화), 노동절·제헌절·광복절·개천절·한글날·성탄절 대체공휴일(월)
+  for (const ymd of ['20270209', '20270503', '20270719', '20270816', '20271004', '20271011', '20271227']) {
+    expect(isHoliday(parse(ymd))).toEqual(true);
+  }
+  // 대체공휴일 다음 날은 평일
+  expect(isHoliday(parse('20270210'))).toEqual(false);
+  expect(isHoliday(parse('20270720'))).toEqual(false);
+});

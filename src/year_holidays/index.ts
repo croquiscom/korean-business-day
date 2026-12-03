@@ -6,6 +6,7 @@ import { HOLIDAYS_2023 } from './2023.js';
 import { HOLIDAYS_2024 } from './2024.js';
 import { HOLIDAYS_2025 } from './2025.js';
 import { HOLIDAYS_2026 } from './2026.js';
+import { HOLIDAYS_2027 } from './2027.js';
 import type { IYearHolidays } from './types.js';
 
 // 토, 일요일 정보는 포함하지 않음
@@ -18,6 +19,7 @@ export const KOREAN_HOLIDAYS: Record<number, IYearHolidays | undefined> = {
   2024: HOLIDAYS_2024,
   2025: HOLIDAYS_2025,
   2026: HOLIDAYS_2026,
+  2027: HOLIDAYS_2027,
 };
 
 export { HOLIDAYS_FALLBACK } from './fallback.js';
