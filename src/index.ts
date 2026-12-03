@@ -6,11 +6,21 @@ export interface IKoreanHoliday {
   ymd: number;
 }
 
+const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
+/**
+ * 주어진 시각을 KST 기준 벽시계 시각으로 옮긴 Date를 반환합니다.
+ * 반환값은 UTC getter(getUTCFullYear 등)로만 읽어야 하며, 실행 환경의 시간대와 무관합니다.
+ */
+function toKstDate(date: Date): Date {
+  return new Date(new Date(date).getTime() + KST_OFFSET_MS);
+}
+
 function getYmdByDate(date: Date): { year: number; month: number; day: number } {
   return {
-    day: date.getDate(),
-    month: date.getMonth() + 1,
-    year: date.getFullYear(),
+    day: date.getUTCDate(),
+    month: date.getUTCMonth() + 1,
+    year: date.getUTCFullYear(),
   };
 }
 
@@ -22,9 +32,8 @@ function validateDayYmd(day_ymd: number) {
 
 function getDateFromDayYmd(day_ymd: number) {
   validateDayYmd(day_ymd);
-  const day_m = `0${Math.floor((day_ymd / 100) % 100)}`.slice(-2);
-  const day_d = `0${Math.floor(day_ymd % 100)}`.slice(-2);
-  return new Date(`${Math.floor(day_ymd / 10000)}-${day_m}-${day_d}T09:00:00+09:00`);
+  // KST 기준 벽시계 시각(UTC getter로 읽음)
+  return new Date(Date.UTC(Math.floor(day_ymd / 10000), Math.floor((day_ymd / 100) % 100) - 1, day_ymd % 100));
 }
 
 function getBusinessDay({
@@ -40,8 +49,8 @@ function getBusinessDay({
     throw new Error(`second parameter value should be positive value`);
   }
   while (days_to_go) {
-    date.setDate(date.getDate() + (set_date_increased ? 1 : -1));
-    const day = date.getDay();
+    date.setUTCDate(date.getUTCDate() + (set_date_increased ? 1 : -1));
+    const day = date.getUTCDay();
     if (day === 0 || day === 6) {
       continue;
     }
@@ -62,13 +71,13 @@ function getBusinessDay({
 
 /**
  * 휴일 여부를 반환합니다.
- * @param date 살펴볼 날짜
+ * 실행 환경(서버, 브라우저)의 시간대와 무관하게 주어진 시각을 KST 기준 날짜로 판단합니다.
+ * @param date 살펴볼 시각
  * @returns 휴일 여부
  */
 export function isHoliday(date: Date): boolean {
-  date = new Date(date);
-  date.setUTCHours(date.getUTCHours() + 9);
-  const day = date.getDay();
+  date = toKstDate(date);
+  const day = date.getUTCDay();
   const ymd = getYmdByDate(date);
   const holiday_of_year = KOREAN_HOLIDAYS[ymd.year] ?? HOLIDAYS_FALLBACK;
   const holiday_of_month = holiday_of_year[ymd.month];
@@ -111,10 +120,8 @@ export function getPreviousKoreanBusinessDayYmd(day_ymd: number, days_before: nu
  * @returns 다음 영업일(YYYYMMDD 형태의 숫자)
  */
 export function getNextKoreanBusinessDayYmdByUtcDate(date: Date, days_after: number): number {
-  date = new Date(date);
-  date.setUTCHours(date.getUTCHours() + 9);
   return getBusinessDay({
-    date,
+    date: toKstDate(date),
     days_to_go: days_after,
     set_date_increased: true,
   });
@@ -127,10 +134,8 @@ export function getNextKoreanBusinessDayYmdByUtcDate(date: Date, days_after: num
  * @returns 이전 영업일(YYYYMMDD 형태의 숫자)
  */
 export function getPreviousKoreanBusinessDayYmdByUtcDate(date: Date, days_before: number): number {
-  date = new Date(date);
-  date.setUTCHours(date.getUTCHours() + 9);
   return getBusinessDay({
-    date,
+    date: toKstDate(date),
     days_to_go: days_before,
     set_date_increased: false,
   });
