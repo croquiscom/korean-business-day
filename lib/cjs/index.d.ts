@@ -5,7 +5,8 @@ export interface IKoreanHoliday {
 }
 /**
  * 휴일 여부를 반환합니다.
- * @param date 살펴볼 날짜
+ * 실행 환경(서버, 브라우저)의 시간대와 무관하게 주어진 시각을 KST 기준 날짜로 판단합니다.
+ * @param date 살펴볼 시각
  * @returns 휴일 여부
  */
 export declare function isHoliday(date: Date): boolean;
