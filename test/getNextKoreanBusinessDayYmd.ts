@@ -57,56 +57,30 @@ describe('year', () => {
 
 describe('errors', () => {
   test('days_after에 0이 입력된 경우', () => {
-    try {
-      getNextKoreanBusinessDayYmd(20190531, 0);
-      throw new Error('must throw an error');
-    } catch (e: any) {
-      expect(e.message).toEqual(`second parameter value should be positive value`);
-    }
+    expect(() => getNextKoreanBusinessDayYmd(20190531, 0)).toThrow(
+      new Error(`second parameter value should be positive value`),
+    );
   });
 
   test('days_after에 음수가 입력된 경우', () => {
-    try {
-      getNextKoreanBusinessDayYmd(20190531, -31);
-      throw new Error('must throw an error');
-    } catch (e: any) {
-      expect(e.message).toEqual(`second parameter value should be positive value`);
-    }
+    expect(() => getNextKoreanBusinessDayYmd(20190531, -31)).toThrow(
+      new Error(`second parameter value should be positive value`),
+    );
   });
 
   test('day_ymd에 유효하지 않은 "값"을 입력한 경우', () => {
-    try {
-      getNextKoreanBusinessDayYmd(2021, 1);
-      throw new Error('must throw an error');
-    } catch (e: any) {
-      expect(e.message).toEqual(`invalid day_ymd: 2021`);
-    }
+    expect(() => getNextKoreanBusinessDayYmd(2021, 1)).toThrow(new Error(`invalid day_ymd: 2021`));
   });
 
   test('day_ymd에 유효하지 않은 "년"을 입력한 경우', () => {
-    try {
-      getNextKoreanBusinessDayYmd(19990101, 1);
-      throw new Error('must throw an error');
-    } catch (e: any) {
-      expect(e.message).toEqual(`invalid day_ymd: 19990101`);
-    }
+    expect(() => getNextKoreanBusinessDayYmd(19990101, 1)).toThrow(new Error(`invalid day_ymd: 19990101`));
   });
 
   test('day_ymd에 유효하지 않은 "월"을 입력한 경우', () => {
-    try {
-      getNextKoreanBusinessDayYmd(20210001, 1);
-      throw new Error('must throw an error');
-    } catch (e: any) {
-      expect(e.message).toEqual(`invalid day_ymd: 20210001`);
-    }
+    expect(() => getNextKoreanBusinessDayYmd(20210001, 1)).toThrow(new Error(`invalid day_ymd: 20210001`));
   });
 
   test('day_ymd에 유효하지 않은 "일"을 입력한 경우', () => {
-    try {
-      getNextKoreanBusinessDayYmd(20190532, 1);
-      throw new Error('must throw an error');
-    } catch (e: any) {
-      expect(e.message).toEqual(`invalid day_ymd: 20190532`);
-    }
+    expect(() => getNextKoreanBusinessDayYmd(20190532, 1)).toThrow(new Error(`invalid day_ymd: 20190532`));
   });
 });

@@ -1,1 +1,7 @@
-npx --no-install lint-staged
+if command -v betterleaks >/dev/null 2>&1; then
+  betterleaks git --staged --no-banner --redact .
+else
+  echo "betterleaks 가 없어 시크릿 검사를 건너뜁니다. (brew install betterleaks)"
+fi
+
+pnpm exec lint-staged

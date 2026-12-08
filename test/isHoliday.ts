@@ -2,9 +2,9 @@ import { describe, expect, test } from 'vitest';
 import { isHoliday } from '../src/index.js';
 
 function parse(str: string) {
-  const y = Number(str.substr(0, 4));
-  const m = Number(str.substr(4, 2));
-  const d = Number(str.substr(6, 2));
+  const y = Number(str.slice(0, 4));
+  const m = Number(str.slice(4, 6));
+  const d = Number(str.slice(6, 8));
   // KST 자정
   return new Date(Date.UTC(y, m - 1, d) - 9 * 60 * 60 * 1000);
 }

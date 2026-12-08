@@ -20,7 +20,7 @@ export declare function getNextKoreanBusinessDayYmd(day_ymd: number, days_after:
 /**
  * YYYYMMDD 형태의 숫자를 입력으로 받아 영업일 기준 n일 전을 반환합니다.
  * @param day_ymd 기준일(YYYYMMDD 형태의 숫자)
- * @param days_after n일 전
+ * @param days_before n일 전
  * @returns 이전 영업일(YYYYMMDD 형태의 숫자)
  */
 export declare function getPreviousKoreanBusinessDayYmd(day_ymd: number, days_before: number): number;
@@ -34,7 +34,7 @@ export declare function getNextKoreanBusinessDayYmdByUtcDate(date: Date, days_af
 /**
  * UTC 시간대의 Date 인스턴스를 입력으로 받아 영업일 기준 n일 전을 반환합니다.
  * @param date 기준일(UTC 시각)
- * @param days_after n일 전
+ * @param days_before n일 전
  * @returns 이전 영업일(YYYYMMDD 형태의 숫자)
  */
 export declare function getPreviousKoreanBusinessDayYmdByUtcDate(date: Date, days_before: number): number;

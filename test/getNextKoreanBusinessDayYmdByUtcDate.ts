@@ -16,20 +16,14 @@ test('"해"가 넘어가는 경우', () => {
 
 describe('errors', () => {
   test('days_after에 0이 입력된 경우', () => {
-    try {
-      getNextKoreanBusinessDayYmdByUtcDate(new Date(Date.UTC(2019, 4, 31)), 0);
-      throw new Error('must throw an error');
-    } catch (e: any) {
-      expect(e.message).toEqual(`second parameter value should be positive value`);
-    }
+    expect(() => getNextKoreanBusinessDayYmdByUtcDate(new Date(Date.UTC(2019, 4, 31)), 0)).toThrow(
+      new Error(`second parameter value should be positive value`),
+    );
   });
 
   test('days_after에 음수가 입력된 경우', () => {
-    try {
-      getNextKoreanBusinessDayYmdByUtcDate(new Date(Date.UTC(2019, 4, 31)), -31);
-      throw new Error('must throw an error');
-    } catch (e: any) {
-      expect(e.message).toEqual(`second parameter value should be positive value`);
-    }
+    expect(() => getNextKoreanBusinessDayYmdByUtcDate(new Date(Date.UTC(2019, 4, 31)), -31)).toThrow(
+      new Error(`second parameter value should be positive value`),
+    );
   });
 });
