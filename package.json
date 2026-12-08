@@ -1,6 +1,6 @@
 {
   "name": "korean-business-day",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "description": "Node module for korean business days",
   "type": "module",
   "main": "./lib/index.js",
