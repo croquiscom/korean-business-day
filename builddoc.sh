@@ -2,7 +2,7 @@
 
 git clone -b gh-pages `git remote get-url origin` gh-pages
 
-./node_modules/.bin/typedoc src
+pnpm dlx --package=typedoc@0.28 --package=typescript@6 typedoc
 
 cd gh-pages
 git rm -rf .

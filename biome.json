@@ -1,7 +1,7 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!lib", "!node_modules", "!**/package-lock.json"]
+    "includes": ["**", "!lib", "!node_modules", "!**/pnpm-lock.yaml"]
   },
   "vcs": {
     "enabled": true,
@@ -28,8 +28,8 @@
     "enabled": true,
     "rules": {
       "recommended": true,
-      "suspicious": {
-        "noExplicitAny": "off"
+      "style": {
+        "useBlockStatements": "error"
       }
     }
   }

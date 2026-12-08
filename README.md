@@ -3,6 +3,8 @@
 
 korean-business-day는 영업일(한국 기준) 계산을 도와주는 모듈입니다.
 
+ESM 전용 패키지입니다. CommonJS 에서는 `require(esm)` 을 지원하는 Node.js 20.19 이상에서 `require()` 로 불러올 수 있습니다.
+
 ## 함수 목록
 
 ### getNextKoreanBusinessDayYmd
@@ -35,9 +37,13 @@ UTC 시간대의 Date 인스턴스를 입력으로 받아 영업일 기준 n일 
 
 ## 작업 순서
 
-1. 소스를 수정하고 테스트 코드를 작성합니다.
-2. `npm test`로 동작 여부를 확인합니다.
-3. release workflow를 사용해 모듈을 배포합니다.
+1. `.nvmrc` 의 Node.js 와 `pnpm` 을 준비하고 `pnpm install` 로 의존성을 설치합니다.
+2. 소스를 수정하고 테스트 코드를 작성합니다.
+3. `pnpm test`로 동작 여부를 확인합니다.
+4. `pnpm changeset` 으로 변경 내용을 기록합니다.
+5. release workflow를 사용해 모듈을 배포합니다.
+
+커밋 메시지는 commitlint(conventional commits) 규칙을 따릅니다. [betterleaks](https://github.com/betterleaks/betterleaks)가 설치돼 있으면 pre-commit 에서 시크릿을 검사합니다.
 
 # 라이브러리 이력
 
