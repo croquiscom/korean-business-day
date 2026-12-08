@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!lib", "!node_modules", "!**/pnpm-lock.yaml"]
+    "includes": ["**", "!lib", "!node_modules", "!**/pnpm-lock.yaml", "!.changeset", "!CHANGELOG.md"]
   },
   "vcs": {
     "enabled": true,
@@ -24,10 +24,15 @@
       "trailingCommas": "all"
     }
   },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "useBlockStatements": "error"
       }

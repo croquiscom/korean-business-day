@@ -44,7 +44,7 @@
     "release": "pnpm run lint && pnpm run build && changeset publish"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.15",
+    "@biomejs/biome": "2.6.10",
     "@changesets/cli": "^3.1.0",
     "@commitlint/cli": "^21.0.1",
     "@commitlint/config-conventional": "^21.0.1",
